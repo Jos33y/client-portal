@@ -1,0 +1,53 @@
+const LABEL = { done: 'Ready', current: 'In progress', upcoming: 'Coming up' };
+
+function fmt(iso) {
+  return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function dayOf(start, launch) {
+  const s = new Date(start + 'T00:00:00');
+  const l = new Date(launch + 'T00:00:00');
+  const total = Math.round((l - s) / 86400000);
+  const today = Math.floor((Date.now() - s) / 86400000) + 1;
+  return { day: Math.min(Math.max(today, 1), total), total };
+}
+
+export default function Status({ client }) {
+  const { status } = client;
+  const { day, total } = dayOf(status.started, status.launch);
+  const pct = Math.round((day / total) * 100);
+
+  return (
+    <section id="status" className="section">
+      <div className="wrap">
+        <div className="section__head">
+          <p className="eyebrow">Progress</p>
+          <h2>Day {day} of {total}</h2>
+          <p className="muted">Started {fmt(status.started)} · Launch target {fmt(status.launch)}</p>
+        </div>
+
+        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
+          <span style={{ width: `${pct}%` }} />
+        </div>
+
+        {status.note && <p className="callout">{status.note}</p>}
+
+        <ol className="stages">
+          {status.stages.map((s) => (
+            <li key={s.title} className={`stage stage--${s.status}`}>
+              <span className="stage__dot" aria-hidden="true" />
+              <div className="stage__body">
+                <div className="stage__top">
+                  <h3>{s.title}</h3>
+                  <span className={`pill pill--${s.status}`}>{LABEL[s.status]}</span>
+                </div>
+                <p className="stage__days">{s.days}</p>
+                <p>{s.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
