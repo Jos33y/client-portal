@@ -1,4 +1,4 @@
-// SASA Properties (B&O Sasa Global Limited). Tenant config.
+// SASA Properties (SASA Property Group Ltd). Tenant config.
 // Everything client-specific lives here. Components never hardcode client values.
 
 const base = '/clients/sasa';
@@ -6,7 +6,7 @@ const base = '/clients/sasa';
 export default {
   slug: 'sasa',
   name: 'SASA Properties',
-  legalName: 'B&O Sasa Global Limited',
+  legalName: 'SASA Property Group Ltd',
   project: 'Website redesign',
   contactPerson: 'Mr Babatunde Agbosasa',
 
@@ -46,17 +46,18 @@ export default {
   status: {
     started: '2026-12-04',
     launch: '2026-12-18',
-    note: 'Your brand kit is ready below. We are now writing the page structure and content.',
+    launched: '2026-12-15',
+    note: 'Your website is live at bosasaglobal.com, ahead of the 18 December target. The brand kit below now carries the company name SASA Property Group Ltd.',
     stages: [
-      { title: 'Brand kit', days: 'Days 1 to 3', status: 'done', detail: 'Logo clean-up, colours, fonts and brand mockups.' },
-      { title: 'Structure and content', days: 'Days 1 to 3', status: 'current', detail: 'Page layout and copy for Home, UK Services, Nigeria Services, About and Contact.' },
-      { title: 'Design and build', days: 'Days 4 to 11', status: 'upcoming', detail: 'All 4 pages designed and built, mobile friendly, with the floating WhatsApp button.' },
-      { title: 'Final checks and launch', days: 'Days 12 to 14', status: 'upcoming', detail: 'Testing on phones and laptops, SEO setup and launch on bosasaglobal.com.' },
+      { title: 'Brand kit', days: 'Days 1 to 3', status: 'done', detail: 'Logo clean-up, colours, fonts and brand mockups, and the company logo for SASA Property Group Ltd.' },
+      { title: 'Structure and content', days: 'Days 1 to 5', status: 'done', detail: 'Page structure and copy for every page, written from your own material, with questions for you where we need your answer.' },
+      { title: 'Design and build', days: 'Days 4 to 11', status: 'done', detail: 'Fourteen pages designed and built for phones and laptops: Home, Landlords, Find a home, Investors, Nigeria, Learn with four guides, About, FAQ and Privacy, with the floating WhatsApp button and an online request form.' },
+      { title: 'Final checks and launch', days: 'Days 12 to 14', status: 'done', detail: 'Tested on 21 screen sizes, speed and search setup, and launched on bosasaglobal.com.' },
     ],
   },
 
   brand: {
-    pack: { label: 'Full logo pack', file: `${base}/downloads/sasa-logo-pack.zip`, size: '1.5 MB', count: '54 files' },
+    pack: { label: 'Full logo pack', file: `${base}/downloads/sasa-logo-pack.zip`, size: '1.8 MB', count: '54 files' },
     logos: [
       { name: 'Primary', use: 'Website, documents, signage', bg: 'light', svg: `${base}/logos/sasa-horizontal-colour.svg`, png: `${base}/logos/sasa-horizontal-colour.png` },
       { name: 'Reversed', use: 'Dark green backgrounds', bg: 'dark', svg: `${base}/logos/sasa-horizontal-reversed.svg`, png: `${base}/logos/sasa-horizontal-reversed.png` },
@@ -104,6 +105,7 @@ export default {
 
   website: {
     previewUrl: null,
-    note: 'A private preview link will appear here once the pages are built (around day 11).',
+    liveUrl: 'https://bosasaglobal.com',
+    note: 'Requests from the Find a home form arrive at admin@bosasaglobal.com.',
   },
 };

@@ -106,6 +106,8 @@ Edit `status` in the client's config file, then push:
 - `note`: the one-line update at the top of the page
 - `started`, `launch`: `YYYY-MM-DD`. "Day X of Y" is calculated from these.
 - `website.previewUrl`: set when the site preview is ready
+- `website.liveUrl`: set once the site is public; the Website section then says it is live and links to it
+- `status.launched`: `YYYY-MM-DD`, set on launch day; the progress then shows "Launched" instead of the day count
 
 ## Studio settings
 
@@ -133,4 +135,5 @@ docs/INTERNAL-SETUP.md
 
 - UK landline not confirmed (029 2002 5562 or 029 2294 7710), so it is left off the mockups
 - Studio name in the footer set to "BA CourtHouse". Confirm before sending the link.
-- Status dates: started 4 December 2026, launch 18 December 2026
+- Status dates: started 4 December 2026, launch target 18 December 2026, launched 15 December 2026 (bosasaglobal.com)
+- Company name: SASA Property Group Ltd (from 8 December 2026). Company lockup redrawn 15 December 2026 as SASA over PROPERTY GROUP LTD

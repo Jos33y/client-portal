@@ -15,15 +15,20 @@ function dayOf(start, launch) {
 export default function Status({ client }) {
   const { status } = client;
   const { day, total } = dayOf(status.started, status.launch);
-  const pct = Math.round((day / total) * 100);
+  // status.launched (YYYY-MM-DD, optional): the project is finished; show the launch instead of the day count.
+  const pct = status.launched ? 100 : Math.round((day / total) * 100);
 
   return (
     <section id="status" className="section">
       <div className="wrap">
         <div className="section__head">
           <p className="eyebrow">Progress</p>
-          <h2>Day {day} of {total}</h2>
-          <p className="muted">Started {fmt(status.started)} · Launch target {fmt(status.launch)}</p>
+          <h2>{status.launched ? 'Launched' : `Day ${day} of ${total}`}</h2>
+          <p className="muted">
+            {status.launched
+              ? `Started ${fmt(status.started)} · Launched ${fmt(status.launched)}`
+              : `Started ${fmt(status.started)} · Launch target ${fmt(status.launch)}`}
+          </p>
         </div>
 
         <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">

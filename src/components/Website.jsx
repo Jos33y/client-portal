@@ -1,5 +1,20 @@
 export default function Website({ client }) {
   const { website } = client;
+  // website.liveUrl (optional): the site is public; link to it instead of a preview.
+  if (website.liveUrl) {
+    return (
+      <section id="website" className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <p className="eyebrow">Website</p>
+            <h2>Your website is live</h2>
+            {website.note && <p className="muted">{website.note}</p>}
+          </div>
+          <a className="btn btn--primary" href={website.liveUrl} target="_blank" rel="noreferrer">Open the website</a>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="website" className="section">
       <div className="wrap">
