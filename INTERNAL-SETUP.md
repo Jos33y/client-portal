@@ -29,7 +29,7 @@ Needs Node 20 LTS.
 .\setup-local.ps1
 ```
 
-Opens http://localhost:5173/sasa
+Opens http://localhost:5173/sasa. For another client, add `-Client ojophilip`.
 
 ### 3. Production build, exactly as Coolify runs it
 
@@ -80,6 +80,7 @@ Client links are `https://<portal-domain>/<slug>`, e.g. `/sasa`.
    - unknown paths fall back to `index.html`, so `/sasa` works on refresh
    - `/assets/` cached for a year (hashed file names)
    - `/clients/` cached for a day, so logo and file updates show quickly
+   - `client.json` never cached without checking, so progress updates show at once
    - `/healthz` returns `ok` for health checks
 3. `nginx-headers.conf` adds `X-Robots-Tag: noindex`, `nosniff`, referrer policy and frame options to every response. It is included in each location block, because an `add_header` inside a location replaces the server-level ones.
 
@@ -87,20 +88,65 @@ Client links are `https://<portal-domain>/<slug>`, e.g. `/sasa`.
 
 ## Add a client
 
-1. Copy `src/clients/sasa.js` to `src/clients/<slug>.js` and replace every value.
-2. Put the client's files in `public/clients/<slug>/`:
+Everything about a client lives in one folder, `public/clients/<slug>/`. No shared code is edited, and no other client is touched.
+
+1. Create the folder:
+
+   ```powershell
+   npm run new-client -- adeshops "Ade Shops"
+   ```
+
+   The first word is the slug and becomes the link: `/adeshops`.
+2. Put the files in the folders it makes:
    - `logos/` SVG and PNG logos
    - `social/` profile pictures, favicon
    - `fonts/` self-hosted `.woff2` files plus their licences
-   - `downloads/` the full logo pack zip
-3. Register it in `src/clients/index.js`.
-4. Commit and push. Coolify redeploys.
+   - `mockups/` ready-made pictures of cards, letterheads and so on
+   - `downloads/` the full logo pack zip (optional: leave `brand.pack` out of `client.json` and the button does not show)
+3. Fill in every `TODO` in that folder's `client.json`. A value that starts with `./` is a file in the same folder.
+4. Run `npm run check`. It names anything missing: a field, a file, a wrong date, a TODO left behind.
+5. Commit and push. Coolify redeploys. The same check runs in every build, so a half-finished client cannot go live. The build stops and the version already online stays up.
 
-Rule: nothing client-specific in components or CSS. If client two needs a code change rather than a new config file, the design is wrong.
+Rule: nothing client-specific in components or CSS. If a client needs a code change rather than a new folder, the design is wrong.
+
+### Mockups
+
+`mockups.items` in `client.json` lists what to show, in order. `type` is one of:
+
+| Type | What it shows |
+|---|---|
+| `pictures` | Your own pictures, each with a download button. Use this for anything not below |
+| `business-cards` | Card drawn from `contact` and `brand.marks` |
+| `board` | To Let style board. Needs `label` |
+| `post` | Square social post. Needs `post` |
+| `letterhead` | Letterhead drawn from `contact` |
+| `signature` | Email signature with a copy button. Needs an email address |
+
+### Flyers
+
+Optional. Add `flyers` to `client.json` and a Flyers section and menu link appear. Leave it out and nothing shows.
+
+- `eyebrow`, `heading`, `intro`
+- `items[]`: `title`, `alt`, `note` (optional), `width`, `height` and `versions[]`. Each version has `label` (the button), `file` (full-size picture to save) and `preview` (light copy shown on the page). Set `waiting: true` to mark one that needs an answer before it is posted
+- `questions` (optional): `heading`, `intro` and `items[]` with `ask` and `about`
+
+### Optional settings
+
+- `contactPerson`: a name for the greeting. Leave it out and the page just says Welcome.
+- `studio`: `{ "name": "...", "url": "..." }`. The studio name in this client's footer. Leave it out to use `src/portal.config.js`.
+- `theme.topbarLogoHeight`: for example `"46px"`, when a wide logo needs more height.
+- `lead`: your own line under Welcome
+- `status.heading`: your own heading for the progress section, for example `Part 1 is complete`
+- `stages[].label`: your own word in place of Ready, In progress or Coming up
+- `status.launch`: leave as `null` until there is a date. The page then shows the start date and no day count.
+
+### Remove a client
+
+Delete their folder and push.
 
 ## Update a client's progress
 
-Edit `status` in the client's config file, then push:
+Edit `status` in `public/clients/<slug>/client.json`, then push. The page always checks for a new version of this file, so the update shows at once:
 
 - `stages[].status`: `done`, `current` or `upcoming`
 - `note`: the one-line update at the top of the page
@@ -111,29 +157,50 @@ Edit `status` in the client's config file, then push:
 
 ## Studio settings
 
-`src/portal.config.js` holds the studio name and link shown in every client footer.
+`src/portal.config.js` holds the default studio name and link. A client can override it with `studio` in its `client.json`.
 
 ## Project structure
 
 ```
-src/
-  clients/            one config per client, plus the registry (index.js)
-  components/         Status, BrandKit, Mockups, Website
-  portal.config.js    studio name and links
-  styles.css          plain CSS, themed per client with CSS variables
 public/
-  clients/<slug>/     logos, social, fonts, downloads
+  clients/<slug>/     everything about one client
+    client.json       all text, colours, links and progress
+    logos/ social/ fonts/ mockups/ downloads/
   robots.txt
+src/                  shared code, names no client
+  loadClient.js       opens the one client in the link
+  App.jsx
+  components/         Status, Flyers, BrandKit, Mockups, Website, Download
+  portal.config.js    default studio name and links
+  styles.css          plain CSS, themed per client with CSS variables
+scripts/
+  new-client.mjs      npm run new-client
+  check-clients.mjs   npm run check, also runs in every build
+templates/client/     the blank client.json
 Dockerfile
 nginx.conf
 nginx-headers.conf
 setup-local.ps1
-docs/INTERNAL-SETUP.md
 ```
+
+## Privacy
+
+- Each page loads only its own `client.json`. The shared code holds no client names or details.
+- Links are not password protected. Anyone who has or guesses `/<slug>` can open that page. Never put prices, private notes or anything confidential in `client.json`.
 
 ## Open items for SASA (tenant one)
 
 - UK landline not confirmed (029 2002 5562 or 029 2294 7710), so it is left off the mockups
-- Studio name in the footer set to "BA CourtHouse". Confirm before sending the link.
+- Done on behalf of BA CourtHouse. The footer says The Brick Dev Studios, as on every page (Joseey, 22 December 2026)
 - Status dates: started 4 December 2026, launch target 18 December 2026, launched 15 December 2026 (bosasaglobal.com)
 - Company name: SASA Property Group Ltd (from 8 December 2026). Company lockup redrawn 15 December 2026 as SASA over PROPERTY GROUP LTD
+
+## Open items for Ojo Philip (`/ojophilip`)
+
+- Name and role on the card and letterhead: Ojo Philip, Director (Joseey, 22 December 2026)
+- Registered name is exactly OJO - PHILIP GLOBAL RESOURCES. Used on the letterhead footer. The logo and everything else say Ojo Philip Global Resources
+- BN 2484317 is his business name number, not an accreditation number. The accreditation belongs to his lawyer, so never write "Accredited Agent" about him. Use "CAC filings handled by an accredited agent"
+- Flyers marked `waiting` need his answers. When he replies, remove `waiting`, change the note, and delete the question. Delete `questions` when none are left
+- The Due dates flyer is only useful until 31 December 2026
+- No launch date set yet
+- Email signature left off until there is an official email address

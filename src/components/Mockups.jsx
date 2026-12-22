@@ -1,12 +1,18 @@
 import { useState } from 'react';
+import Download from './Download.jsx';
 
-function Frame({ title, caption, children, wide }) {
+function Frame({ title, caption, children, wide, downloads }) {
   return (
     <figure className={wide ? 'mock mock--wide' : 'mock'}>
       <div className="mock__stage">{children}</div>
       <figcaption>
         <strong>{title}</strong>
         <span className="muted small">{caption}</span>
+        {downloads?.length > 0 && (
+          <div className="mock__dl">
+            {downloads.map((d) => <Download key={d.file} href={d.file}>{d.label}</Download>)}
+          </div>
+        )}
       </figcaption>
     </figure>
   );
@@ -74,7 +80,7 @@ function Post({ c, p }) {
 function signatureHtml(c) {
   const { contact, brand } = c;
   const logo = `${window.location.origin}${brand.marks.companyPng}`;
-  return `<table cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#111814;font-size:13px;line-height:1.5"><tr><td style="padding-right:16px;border-right:3px solid ${c.theme.accent};vertical-align:middle"><img src="${logo}" width="170" alt="${c.legalName}" style="display:block"></td><td style="padding-left:16px;vertical-align:middle"><strong style="font-size:15px;color:${c.theme.primary}">${contact.person}</strong><br><span style="color:${c.theme.accentText}">${contact.title}, ${c.legalName}</span><br>M: <a href="${contact.phoneHref}" style="color:#111814;text-decoration:none">${contact.phone}</a><br><a href="mailto:${contact.email}" style="color:#111814;text-decoration:none">${contact.email}</a> · <a href="https://${contact.web}" style="color:${c.theme.accentText};text-decoration:none">${contact.web}</a></td></tr></table>`;
+  return `<table cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:${c.theme.ink};font-size:13px;line-height:1.5"><tr><td style="padding-right:16px;border-right:3px solid ${c.theme.accent};vertical-align:middle"><img src="${logo}" width="170" alt="${c.legalName}" style="display:block"></td><td style="padding-left:16px;vertical-align:middle"><strong style="font-size:15px;color:${c.theme.primary}">${contact.person}</strong><br><span style="color:${c.theme.accentText}">${contact.title}, ${c.legalName}</span><br>M: <a href="${contact.phoneHref}" style="color:${c.theme.ink};text-decoration:none">${contact.phone}</a><br><a href="mailto:${contact.email}" style="color:${c.theme.ink};text-decoration:none">${contact.email}</a> · <a href="https://${contact.web}" style="color:${c.theme.accentText};text-decoration:none">${contact.web}</a></td></tr></table>`;
 }
 
 function Signature({ c }) {
@@ -134,37 +140,46 @@ function Letterhead({ c }) {
   );
 }
 
+// Ready-made pictures, each with its own download. Use this for anything the types below do not cover.
+function Pictures({ item }) {
+  return (
+    <div className="pics">
+      {item.images.map((i) => (
+        <img key={i.src} src={i.src} alt={i.alt} width={i.width} height={i.height} loading="lazy" />
+      ))}
+    </div>
+  );
+}
+
+// Every mockup a client.json can ask for with "type".
+const TYPES = {
+  pictures: ({ item }) => <Pictures item={item} />,
+  'business-cards': ({ c }) => <BusinessCards c={c} />,
+  board: ({ c, item }) => <Board c={c} label={item.label} />,
+  post: ({ c, item }) => <Post c={c} p={item.post} />,
+  letterhead: ({ c }) => <Letterhead c={c} />,
+  signature: ({ c }) => <Signature c={c} />,
+};
+
 export default function Mockups({ client }) {
-  const c = client;
+  const { mockups } = client;
   return (
     <section id="mockups" className="section">
       <div className="wrap">
         <div className="section__head">
-          <p className="eyebrow">Delivered · Brand in use</p>
-          <h2>How it comes together</h2>
-          <p className="muted">Your new logo on the things you use every day. Send these to your printer or use them as templates.</p>
+          <p className="eyebrow">{mockups.eyebrow}</p>
+          <h2>{mockups.heading}</h2>
+          <p className="muted">{mockups.intro}</p>
         </div>
         <div className="mocks">
-          <Frame title="Business cards" caption="Front and back, 85 × 55 mm" wide>
-            <BusinessCards c={c} />
-          </Frame>
-          <Frame title="To Let board" caption="Standard UK agent board">
-            <Board c={c} label={c.mockups.board.headline} />
-          </Frame>
-          <Frame title="Let By board" caption="After a tenancy is agreed">
-            <Board c={c} label={c.mockups.board.alt} />
-          </Frame>
-          {c.mockups.posts.map((p) => (
-            <Frame key={p.title} title="Instagram post" caption={`${p.kicker} template`}>
-              <Post c={c} p={p} />
-            </Frame>
-          ))}
-          <Frame title="Letterhead and invoices" caption="A4">
-            <Letterhead c={c} />
-          </Frame>
-          <Frame title="Email signature" caption="Works in Gmail, Outlook and Apple Mail" wide>
-            <Signature c={c} />
-          </Frame>
+          {mockups.items.map((item, i) => {
+            const Mock = TYPES[item.type];
+            return Mock ? (
+              <Frame key={i} title={item.title} caption={item.caption} wide={item.wide} downloads={item.downloads}>
+                <Mock c={client} item={item} />
+              </Frame>
+            ) : null;
+          })}
         </div>
       </div>
     </section>

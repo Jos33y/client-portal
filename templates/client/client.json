@@ -1,0 +1,37 @@
+{
+  "slug": "",
+  "name": "",
+  "legalName": "",
+  "project": "TODO, for example Website redesign",
+  "contactPerson": "TODO, how the page greets them",
+  "theme": {
+    "primary": "TODO #000000", "accent": "TODO #000000", "accentText": "TODO #000000",
+    "tint": "TODO #000000", "paper": "TODO #000000", "ink": "TODO #000000",
+    "headingFont": "TODO, system-ui, sans-serif", "bodyFont": "TODO, system-ui, sans-serif",
+    "fontFaces": [{ "family": "TODO", "weight": 400, "src": "./fonts/TODO.woff2" }]
+  },
+  "favicon": "./social/TODO.svg",
+  "contact": { "phone": "TODO", "web": "TODO" },
+  "status": {
+    "started": "", "launch": null, "launched": null, "note": "TODO",
+    "stages": [{ "title": "Brand kit", "status": "current", "detail": "TODO" }]
+  },
+  "brand": {
+    "eyebrow": "Delivered · Brand kit", "heading": "Your new logo", "intro": "TODO",
+    "pack": { "label": "Full logo pack", "file": "./downloads/TODO.zip", "size": "TODO", "count": "TODO" },
+    "logos": [{ "name": "Primary", "use": "Website, documents, signage", "bg": "light", "svg": "./logos/TODO.svg", "png": "./logos/TODO.png" }],
+    "colours": [{ "name": "TODO", "hex": "#TODO", "rgb": "TODO", "cmyk": "TODO", "use": "TODO" }],
+    "fonts": [{ "name": "TODO", "role": "Headings", "weights": "TODO", "family": "TODO", "weight": 700, "href": "TODO" }],
+    "profile": [{ "name": "TODO", "file": "./social/TODO.png" }],
+    "marks": { "horizontal": "./logos/TODO.svg" }
+  },
+  "mockups": {
+    "eyebrow": "Delivered · Brand in use", "heading": "How it comes together", "intro": "TODO",
+    "items": [{
+      "type": "pictures", "title": "TODO", "caption": "TODO",
+      "images": [{ "src": "./mockups/TODO.png", "alt": "TODO", "width": 1000, "height": 1000 }],
+      "downloads": [{ "label": "Save picture", "file": "./mockups/TODO.png" }]
+    }]
+  },
+  "website": { "previewUrl": null, "liveUrl": null, "note": "TODO" }
+}

@@ -14,7 +14,9 @@ function dayOf(start, launch) {
 
 export default function Status({ client }) {
   const { status } = client;
-  const { day, total } = dayOf(status.started, status.launch);
+  // status.launch is optional. Until it is set, the page shows the start date and no day count.
+  const counted = Boolean(status.launch);
+  const { day, total } = counted ? dayOf(status.started, status.launch) : {};
   // status.launched (YYYY-MM-DD, optional): the project is finished; show the launch instead of the day count.
   const pct = status.launched ? 100 : Math.round((day / total) * 100);
 
@@ -23,17 +25,19 @@ export default function Status({ client }) {
       <div className="wrap">
         <div className="section__head">
           <p className="eyebrow">Progress</p>
-          <h2>{status.launched ? 'Launched' : `Day ${day} of ${total}`}</h2>
+          <h2>{status.heading ? status.heading : status.launched ? 'Launched' : counted ? `Day ${day} of ${total}` : 'Work has started'}</h2>
           <p className="muted">
             {status.launched
               ? `Started ${fmt(status.started)} · Launched ${fmt(status.launched)}`
-              : `Started ${fmt(status.started)} · Launch target ${fmt(status.launch)}`}
+              : counted
+                ? `Started ${fmt(status.started)} · Launch target ${fmt(status.launch)}`
+                : `Started ${fmt(status.started)}`}
           </p>
         </div>
 
-        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
+        {(counted || status.launched) && <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
           <span style={{ width: `${pct}%` }} />
-        </div>
+        </div>}
 
         {status.note && <p className="callout">{status.note}</p>}
 
@@ -44,9 +48,9 @@ export default function Status({ client }) {
               <div className="stage__body">
                 <div className="stage__top">
                   <h3>{s.title}</h3>
-                  <span className={`pill pill--${s.status}`}>{LABEL[s.status]}</span>
+                  <span className={`pill pill--${s.status}`}>{s.label ?? LABEL[s.status]}</span>
                 </div>
-                <p className="stage__days">{s.days}</p>
+                {s.days && <p className="stage__days">{s.days}</p>}
                 <p>{s.detail}</p>
               </div>
             </li>

@@ -1,0 +1,108 @@
+Folder PATH listing
+Volume serial number is 5037-8652
+C:.
+|   .dockerignore
+|   .gitignore
+|   client-portal.txt
+|   Dockerfile
+|   index.html
+|   INTERNAL-SETUP.md
+|   nginx-headers.conf
+|   nginx.conf
+|   package-lock.json
+|   package.json
+|   README.md
+|   setup-local.ps1
+|   vite.config.js
+|   
++---public
+|   |   robots.txt
+|   |   
+|   \---clients
+|       \---sasa
+|           +---downloads
+|           |       sasa-logo-pack.zip
+|           |       
+|           +---fonts
+|           |       inter-latin-400-normal.woff2
+|           |       inter-latin-500-normal.woff2
+|           |       inter-latin-600-normal.woff2
+|           |       LICENSE-inter.txt
+|           |       LICENSE-plus-jakarta-sans.txt
+|           |       plus-jakarta-sans-latin-600-normal.woff2
+|           |       plus-jakarta-sans-latin-700-normal.woff2
+|           |       plus-jakarta-sans-latin-800-normal.woff2
+|           |       
+|           +---logos
+|           |       mark-forest-1024.png
+|           |       mark-forest.svg
+|           |       mark-leaf-1024.png
+|           |       mark-leaf.svg
+|           |       mark-lightleaf-1024.png
+|           |       mark-lightleaf.svg
+|           |       mark-solid-1024.png
+|           |       mark-solid-forest-1024.png
+|           |       mark-solid-forest.svg
+|           |       mark-solid.svg
+|           |       mark-white-1024.png
+|           |       mark-white.svg
+|           |       sasa-company-colour.png
+|           |       sasa-company-colour.svg
+|           |       sasa-company-forest.png
+|           |       sasa-company-forest.svg
+|           |       sasa-company-reversed-onbg.png
+|           |       sasa-company-reversed-onbg.svg
+|           |       sasa-company-reversed.png
+|           |       sasa-company-reversed.svg
+|           |       sasa-company-white.png
+|           |       sasa-company-white.svg
+|           |       sasa-horizontal-colour.png
+|           |       sasa-horizontal-colour.svg
+|           |       sasa-horizontal-forest.png
+|           |       sasa-horizontal-forest.svg
+|           |       sasa-horizontal-reversed-onbg.png
+|           |       sasa-horizontal-reversed-onbg.svg
+|           |       sasa-horizontal-reversed.png
+|           |       sasa-horizontal-reversed.svg
+|           |       sasa-horizontal-white.png
+|           |       sasa-horizontal-white.svg
+|           |       sasa-stacked-colour.png
+|           |       sasa-stacked-colour.svg
+|           |       sasa-stacked-forest.png
+|           |       sasa-stacked-forest.svg
+|           |       sasa-stacked-reversed-onbg.png
+|           |       sasa-stacked-reversed-onbg.svg
+|           |       sasa-stacked-reversed.png
+|           |       sasa-stacked-reversed.svg
+|           |       sasa-stacked-white.png
+|           |       sasa-stacked-white.svg
+|           |       
+|           \---social
+|                   apple-touch-icon.png
+|                   favicon-16.png
+|                   favicon-192.png
+|                   favicon-32.png
+|                   favicon-48.png
+|                   favicon-512.png
+|                   favicon.ico
+|                   favicon.svg
+|                   sasa-profile-forest.png
+|                   sasa-profile-leaf.png
+|                   sasa-profile-light.png
+|                   
+\---src
+    |   App.jsx
+    |   main.jsx
+    |   portal.config.js
+    |   styles.css
+    |   
+    +---clients
+    |       index.js
+    |       sasa.js
+    |       
+    \---components
+            BrandKit.jsx
+            Mockups.jsx
+            Status.jsx
+            Website.jsx
+            

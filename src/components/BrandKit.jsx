@@ -1,15 +1,5 @@
 import { useState } from 'react';
-
-function Download({ href, children, primary }) {
-  return (
-    <a className={primary ? 'btn btn--primary' : 'btn'} href={href} download>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-      </svg>
-      {children}
-    </a>
-  );
-}
+import Download from './Download.jsx';
 
 function Swatch({ c }) {
   const [copied, setCopied] = useState(false);
@@ -45,13 +35,15 @@ export default function BrandKit({ client }) {
       <div className="wrap">
         <div className="section__head section__head--row">
           <div>
-            <p className="eyebrow">Delivered · Brand kit</p>
-            <h2>Your refreshed logo</h2>
-            <p className="muted">Your existing hexagon and SA monogram, redrawn as clean, sharp artwork that works everywhere, from a phone screen to a To Let board.</p>
+            <p className="eyebrow">{brand.eyebrow}</p>
+            <h2>{brand.heading}</h2>
+            <p className="muted">{brand.intro}</p>
           </div>
-          <Download href={brand.pack.file} primary>
-            Download everything ({brand.pack.count}, {brand.pack.size})
-          </Download>
+          {brand.pack && (
+            <Download href={brand.pack.file} primary>
+              Download everything ({brand.pack.count}, {brand.pack.size})
+            </Download>
+          )}
         </div>
 
         <div className="logos">

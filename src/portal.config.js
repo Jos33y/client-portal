@@ -1,6 +1,5 @@
-// Studio-level settings shared by every client portal.
+// Studio-level defaults, shown on every page. A client can show another studio name with "studio" in its client.json.
 export default {
-  studioName: 'BA CourtHouse',
-  studioUrl: 'https://bacourthouse.com',
-  supportEmail: 'hello@bacourthouse.com',
+  studioName: 'The Brick Dev Studios',
+  studioUrl: null, // add the studio website here to make the name a link
 };

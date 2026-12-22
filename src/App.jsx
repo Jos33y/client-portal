@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
-import { clientFromPath } from './clients/index.js';
+import { useEffect, useState } from 'react';
+import { loadClient } from './loadClient.js';
 import portal from './portal.config.js';
 import Status from './components/Status.jsx';
+import Flyers from './components/Flyers.jsx';
 import BrandKit from './components/BrandKit.jsx';
 import Mockups from './components/Mockups.jsx';
 import Website from './components/Website.jsx';
@@ -19,6 +20,7 @@ function useClientTheme(client) {
     root.setProperty('--ink', t.ink);
     root.setProperty('--font-heading', t.headingFont);
     root.setProperty('--font-body', t.bodyFont);
+    if (t.topbarLogoHeight) root.setProperty('--topbar-logo', t.topbarLogoHeight);
     document.title = `${client.name} · ${client.project}`;
 
     if (t.fontFaces?.length && !document.getElementById('client-fonts')) {
@@ -45,12 +47,31 @@ const NAV = [
   { id: 'status', label: 'Progress' },
   { id: 'brand', label: 'Brand kit' },
   { id: 'mockups', label: 'Mockups' },
+  { id: 'flyers', label: 'Flyers', optional: true },
   { id: 'website', label: 'Website' },
 ];
 
 export default function App() {
-  const client = clientFromPath(window.location.pathname);
+  const [state, setState] = useState({ loading: true });
+  const client = state.client ?? null;
+  useEffect(() => {
+    loadClient(window.location.pathname)
+      .then((c) => setState({ client: c }))
+      .catch(() => setState({ failed: true }));
+  }, []);
   useClientTheme(client);
+
+  if (state.loading) return <main className="empty" aria-busy="true"><p className="muted">Loading</p></main>;
+
+  if (state.failed) {
+    return (
+      <main className="empty">
+        <h1>This page did not load</h1>
+        <p>Please check your internet connection and try again.</p>
+        <button className="btn" onClick={() => window.location.reload()}>Try again</button>
+      </main>
+    );
+  }
 
   if (!client) {
     return (
@@ -62,13 +83,15 @@ export default function App() {
     );
   }
 
+  const studio = client.studio ?? { name: portal.studioName, url: portal.studioUrl };
+
   return (
     <>
       <header className="topbar">
         <div className="wrap topbar__inner">
           <img className="topbar__logo" src={client.brand.marks.horizontal} alt={client.name} />
           <nav className="topbar__nav" aria-label="Sections">
-            {NAV.map((n) => (
+            {NAV.filter((n) => !n.optional || client[n.id]).map((n) => (
               <a key={n.id} href={`#${n.id}`}>{n.label}</a>
             ))}
           </nav>
@@ -79,13 +102,14 @@ export default function App() {
         <section className="hero">
           <div className="wrap">
             <p className="eyebrow">{client.project}</p>
-            <h1>Welcome, {client.contactPerson}.</h1>
-            <p className="lead">This page shows where your project is, and everything we deliver along the way. Bookmark it and check back any time.</p>
+            {client.contactPerson ? <h1>Welcome, {client.contactPerson}.</h1> : <h1>Welcome</h1>}
+            <p className="lead">{client.lead ?? 'This page shows where your project is, and everything we deliver along the way. Bookmark it and check back any time.'}</p>
           </div>
         </section>
         <Status client={client} />
         <BrandKit client={client} />
         <Mockups client={client} />
+        <Flyers client={client} />
         <Website client={client} />
       </main>
 
@@ -93,7 +117,7 @@ export default function App() {
         <div className="wrap footer__inner">
           <span>Prepared for {client.legalName}</span>
           <span>
-            By <a href={portal.studioUrl}>{portal.studioName}</a>
+            By {studio.url ? <a href={studio.url}>{studio.name}</a> : studio.name}
           </span>
         </div>
       </footer>
