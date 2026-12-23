@@ -15,6 +15,29 @@ export default function Website({ client }) {
       </section>
     );
   }
+  // website.picture (optional): what the site looks like, on a phone and on a computer. Tapping it opens the site.
+  if (website.previewUrl && website.picture) {
+    const p = website.picture;
+    return (
+      <section id="website" className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <h2>{website.heading ?? 'Your website'}</h2>
+            {website.note && <p className="muted">{website.note}</p>}
+          </div>
+          <div className="site">
+            <a className="site__pic" href={website.previewUrl} target="_blank" rel="noreferrer">
+              <picture>
+                <source media="(min-width: 641px)" srcSet={p.computer} width="1920" height="1200" />
+                <img src={p.phone} width="720" height="1280" alt={p.alt} />
+              </picture>
+            </a>
+            <a className="btn btn--primary" href={website.previewUrl} target="_blank" rel="noreferrer">Open the website</a>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="website" className="section">
       <div className="wrap">

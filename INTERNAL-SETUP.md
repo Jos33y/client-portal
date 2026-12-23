@@ -163,6 +163,7 @@ Edit `status` in `public/clients/<slug>/client.json`, then push. The page always
 - `note`: the one-line update at the top of the page
 - `started`, `launch`: `YYYY-MM-DD`. "Day X of Y" is calculated from these.
 - `website.previewUrl`: set when the site preview is ready
+- `website.picture` (`phone`, `computer`, `alt`): shows a picture of the preview above the button. `website.first: true` puts the section right after Progress
 - `website.liveUrl`: set once the site is public; the Website section then says it is live and links to it
 - `status.launched`: `YYYY-MM-DD`, set on launch day; the progress then shows "Launched" instead of the day count
 

@@ -48,17 +48,17 @@
         "label": "Done"
       },
       {
+        "title": "Website",
+        "status": "current",
+        "label": "First version"
+      },
+      {
         "title": "Social pages",
         "status": "upcoming",
         "label": "Next"
-      },
-      {
-        "title": "Website",
-        "status": "upcoming",
-        "label": "After that"
       }
     ],
-    "heading": "Your brand is ready",
+    "heading": "Your website is ready to see",
     "hideDates": true
   },
   "brand": {
@@ -249,5 +249,16 @@
         ]
       }
     ]
+  },
+  "website": {
+    "first": true,
+    "heading": "Your website",
+    "note": "This is the first version. The pictures will still change.",
+    "previewUrl": "https://ojophilip.thebrickdev.com/",
+    "picture": {
+      "phone": "./website/ojophilip-website-phone.jpg",
+      "computer": "./website/ojophilip-website-computer.jpg",
+      "alt": "The home page of your website: Register your business with CAC"
+    }
   }
 }

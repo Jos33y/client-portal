@@ -91,7 +91,7 @@ export default function App() {
         <div className="wrap topbar__inner">
           <img className="topbar__logo" src={client.brand.marks.horizontal} alt={client.name} />
           <nav className="topbar__nav" aria-label="Sections">
-            {NAV.filter((n) => !n.optional || client[n.id]).map((n) => (
+            {(client.website?.first ? [NAV[0], NAV[4], ...NAV.slice(1, 4)] : NAV).filter((n) => !n.optional || client[n.id]).map((n) => (
               <a key={n.id} href={`#${n.id}`}>{client[n.id]?.nav ?? n.label}</a>
             ))}
           </nav>
@@ -107,10 +107,11 @@ export default function App() {
           </div>
         </section>
         <Status client={client} />
+        {client.website?.first && <Website client={client} />}
         <BrandKit client={client} />
         <Mockups client={client} />
         <Flyers client={client} />
-        {client.website && <Website client={client} />}
+        {client.website && !client.website.first && <Website client={client} />}
       </main>
 
       <footer className="footer">

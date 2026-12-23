@@ -215,3 +215,9 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
 /* Ready-made pictures: the frame fits the picture, with no empty space around or under it. */
 .mocks:has(.pics) { align-items: start; }
 .mock__stage:has(.pics) { min-height: 0; }
+
+/* Website preview: a picture of the site, with the button under it */
+.site { display: grid; gap: var(--s5); justify-items: start; }
+.site__pic { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.site__pic img { width: 100%; height: auto; }
+@media (max-width: 640px) { .site .btn { width: 100%; justify-content: center; } }
