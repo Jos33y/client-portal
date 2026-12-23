@@ -130,6 +130,17 @@ Optional. Add `flyers` to `client.json` and a Flyers section and menu link appea
 - `items[]`: `title`, `alt`, `note` (optional), `width`, `height` and `versions[]`. Each version has `label` (the button), `file` (full-size picture to save) and `preview` (light copy shown on the page). Set `waiting: true` to mark one that needs an answer before it is posted
 - `questions` (optional): `heading`, `intro` and `items[]` with `ask` and `about`
 
+### Keep it simple for the client
+
+Show only what the client will use. These are all optional, so leave them out and they do not show:
+
+- `brand.colours`, `brand.fonts`, `brand.profile`, `brand.pack`, `website`, `flyers`
+- `status.hideDates: true` hides the start date and the small "Progress" label. `eyebrow` can be left out of any section. `stages[].detail` can be left out
+- `brand.logos[].save`: `{ "label": "Save logo", "file": "./logos/..." }` shows one button in place of PNG and SVG
+- `nav` inside `brand`, `mockups` or `flyers`: your own word in the menu
+
+Everything the client does not need goes in `studio/<slug>/`. It stays in the repo and never goes online.
+
 ### Optional settings
 
 - `contactPerson`: a name for the greeting. Leave it out and the page just says Welcome.
@@ -200,7 +211,7 @@ setup-local.ps1
 - Name and role on the card and letterhead: Ojo Philip, Director (Joseey, 22 December 2026)
 - Registered name is exactly OJO - PHILIP GLOBAL RESOURCES. Used on the letterhead footer. The logo and everything else say Ojo Philip Global Resources
 - BN 2484317 is his business name number, not an accreditation number. The accreditation belongs to his lawyer, so never write "Accredited Agent" about him. Use "CAC filings handled by an accredited agent"
-- Flyers marked `waiting` need his answers. When he replies, remove `waiting`, change the note, and delete the question. Delete `questions` when none are left
+- No questions on his page. If anything on a flyer is wrong, he will say so
 - The Due dates flyer is only useful until 31 December 2026
 - No launch date set yet
 - Email signature left off until there is an official email address

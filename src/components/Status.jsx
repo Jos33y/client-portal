@@ -24,15 +24,17 @@ export default function Status({ client }) {
     <section id="status" className="section">
       <div className="wrap">
         <div className="section__head">
-          <p className="eyebrow">Progress</p>
+          {!status.hideDates && <p className="eyebrow">Progress</p>}
           <h2>{status.heading ? status.heading : status.launched ? 'Launched' : counted ? `Day ${day} of ${total}` : 'Work has started'}</h2>
-          <p className="muted">
-            {status.launched
-              ? `Started ${fmt(status.started)} · Launched ${fmt(status.launched)}`
-              : counted
-                ? `Started ${fmt(status.started)} · Launch target ${fmt(status.launch)}`
-                : `Started ${fmt(status.started)}`}
-          </p>
+          {!status.hideDates && (
+            <p className="muted">
+              {status.launched
+                ? `Started ${fmt(status.started)} · Launched ${fmt(status.launched)}`
+                : counted
+                  ? `Started ${fmt(status.started)} · Launch target ${fmt(status.launch)}`
+                  : `Started ${fmt(status.started)}`}
+            </p>
+          )}
         </div>
 
         {(counted || status.launched) && <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
@@ -51,7 +53,7 @@ export default function Status({ client }) {
                   <span className={`pill pill--${s.status}`}>{s.label ?? LABEL[s.status]}</span>
                 </div>
                 {s.days && <p className="stage__days">{s.days}</p>}
-                <p>{s.detail}</p>
+                {s.detail && <p>{s.detail}</p>}
               </div>
             </li>
           ))}

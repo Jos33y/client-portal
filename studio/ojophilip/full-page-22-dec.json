@@ -1,0 +1,454 @@
+{
+  "slug": "ojophilip",
+  "name": "Ojo Philip Global Resources",
+  "legalName": "Ojo Philip Global Resources",
+  "project": "Brand and website",
+  "lead": "Everything we have made for you is here.",
+  "theme": {
+    "primary": "#0B4A31",
+    "accent": "#E0A92E",
+    "accentText": "#0B4A31",
+    "tint": "#E3F0F9",
+    "paper": "#FFFFFF",
+    "ink": "#10231A",
+    "topbarLogoHeight": "50px",
+    "headingFont": "Archivo, 'Arial Narrow', system-ui, sans-serif",
+    "bodyFont": "'Public Sans', system-ui, sans-serif",
+    "fontFaces": [
+      {
+        "family": "Archivo",
+        "weight": 800,
+        "src": "./fonts/archivo-82-latin-800-normal.woff2"
+      },
+      {
+        "family": "Public Sans",
+        "weight": 400,
+        "src": "./fonts/public-sans-latin-400-normal.woff2"
+      },
+      {
+        "family": "Public Sans",
+        "weight": 600,
+        "src": "./fonts/public-sans-latin-600-normal.woff2"
+      }
+    ]
+  },
+  "favicon": "./social/favicon.svg",
+  "contact": {
+    "phone": "0812 304 4497",
+    "web": "ojophilipglobal.com.ng"
+  },
+  "status": {
+    "started": "2026-12-22",
+    "launch": null,
+    "launched": null,
+    "note": "Three flyers need your answer.",
+    "stages": [
+      {
+        "title": "Part 1: Your brand",
+        "status": "done",
+        "label": "Complete",
+        "detail": "Logo, colours, fonts, business card, letterhead and seven flyers."
+      },
+      {
+        "title": "Part 2: Social pages",
+        "status": "upcoming",
+        "detail": "Instagram, Facebook, TikTok and WhatsApp Business."
+      },
+      {
+        "title": "Part 3: Website and Google",
+        "status": "upcoming",
+        "detail": "New website and Google Maps."
+      }
+    ],
+    "heading": "Part 1 is complete"
+  },
+  "brand": {
+    "eyebrow": "Brand kit",
+    "heading": "Your logo",
+    "intro": "Tap PNG to save a logo to your phone.",
+    "logos": [
+      {
+        "name": "Main logo",
+        "use": "White backgrounds",
+        "bg": "light",
+        "svg": "./logos/ojophilip-horizontal-colour.svg",
+        "png": "./logos/ojophilip-horizontal-colour.png"
+      },
+      {
+        "name": "On green",
+        "use": "Green backgrounds",
+        "bg": "dark",
+        "svg": "./logos/ojophilip-horizontal-reversed.svg",
+        "png": "./logos/ojophilip-horizontal-reversed.png"
+      },
+      {
+        "name": "Stacked",
+        "use": "Square spaces",
+        "bg": "light",
+        "svg": "./logos/ojophilip-stacked-colour.svg",
+        "png": "./logos/ojophilip-stacked-colour.png"
+      },
+      {
+        "name": "OP mark",
+        "use": "Small spaces",
+        "bg": "light",
+        "svg": "./logos/ojophilip-mark-colour.svg",
+        "png": "./logos/ojophilip-mark-colour.png"
+      },
+      {
+        "name": "Black",
+        "use": "Stamps and photocopies",
+        "bg": "light",
+        "svg": "./logos/ojophilip-horizontal-black.svg",
+        "png": "./logos/ojophilip-horizontal-black.png"
+      },
+      {
+        "name": "White",
+        "use": "Dark backgrounds",
+        "bg": "dark",
+        "svg": "./logos/ojophilip-horizontal-white.svg",
+        "png": "./logos/ojophilip-horizontal-white.png"
+      }
+    ],
+    "colours": [
+      {
+        "name": "Green",
+        "hex": "#0B4A31",
+        "rgb": "11 74 49",
+        "cmyk": "93 23 87 65",
+        "use": "Main colour"
+      },
+      {
+        "name": "Gold",
+        "hex": "#E0A92E",
+        "rgb": "224 169 46",
+        "cmyk": "11 35 92 4",
+        "use": "Highlights"
+      },
+      {
+        "name": "Dark green",
+        "hex": "#062B1C",
+        "rgb": "6 43 28",
+        "cmyk": "89 11 83 93",
+        "use": "Dark backgrounds"
+      },
+      {
+        "name": "Pale blue",
+        "hex": "#E3F0F9",
+        "rgb": "227 240 249",
+        "cmyk": "12 5 5 0",
+        "use": "Light backgrounds"
+      },
+      {
+        "name": "Text",
+        "hex": "#10231A",
+        "rgb": "16 35 26",
+        "cmyk": "84 31 75 96",
+        "use": "Text"
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Archivo",
+        "role": "Headings and prices",
+        "weights": "ExtraBold, 82% width",
+        "family": "Archivo",
+        "weight": 800,
+        "href": "https://fonts.google.com/specimen/Archivo"
+      },
+      {
+        "name": "Public Sans",
+        "role": "Body text",
+        "weights": "Regular, SemiBold",
+        "family": "'Public Sans'",
+        "weight": 400,
+        "href": "https://fonts.google.com/specimen/Public+Sans"
+      }
+    ],
+    "profile": [
+      {
+        "name": "Green",
+        "file": "./social/ojophilip-profile-green.png"
+      },
+      {
+        "name": "White",
+        "file": "./social/ojophilip-profile-white.png"
+      },
+      {
+        "name": "Gold",
+        "file": "./social/ojophilip-profile-gold.png"
+      }
+    ],
+    "marks": {
+      "horizontal": "./logos/ojophilip-horizontal-colour.svg"
+    }
+  },
+  "mockups": {
+    "eyebrow": "Mockups",
+    "heading": "Card and letterhead",
+    "intro": "Please check your name, number and address before we print.",
+    "items": [
+      {
+        "type": "pictures",
+        "title": "Business card",
+        "caption": "Front and back",
+        "wide": true,
+        "images": [
+          {
+            "src": "./mockups/ojophilip-business-card-front.png",
+            "alt": "Front of the business card",
+            "width": 1700,
+            "height": 1100
+          },
+          {
+            "src": "./mockups/ojophilip-business-card-back.png",
+            "alt": "Back of the business card",
+            "width": 1700,
+            "height": 1100
+          }
+        ],
+        "downloads": [
+          {
+            "label": "Save front",
+            "file": "./mockups/ojophilip-business-card-front.png"
+          },
+          {
+            "label": "Save back",
+            "file": "./mockups/ojophilip-business-card-back.png"
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "title": "Letterhead",
+        "caption": "Type your own letter in the Word file",
+        "images": [
+          {
+            "src": "./mockups/ojophilip-letterhead.png",
+            "alt": "Letterhead with a sample letter",
+            "width": 1680,
+            "height": 2376
+          }
+        ],
+        "downloads": [
+          {
+            "label": "Save PDF",
+            "file": "./downloads/ojophilip-letterhead.pdf"
+          },
+          {
+            "label": "Save Word",
+            "file": "./downloads/ojophilip-letterhead.docx"
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "title": "WhatsApp profile",
+        "caption": "How clients will see you",
+        "images": [
+          {
+            "src": "./mockups/ojophilip-whatsapp-profile.png",
+            "alt": "WhatsApp profile with the new logo",
+            "width": 1080,
+            "height": 1520
+          }
+        ],
+        "downloads": [
+          {
+            "label": "Save picture",
+            "file": "./mockups/ojophilip-whatsapp-profile.png"
+          }
+        ]
+      },
+      {
+        "type": "pictures",
+        "title": "Website",
+        "caption": "First look",
+        "wide": true,
+        "images": [
+          {
+            "src": "./mockups/ojophilip-website-phone.png",
+            "alt": "Design preview of the new website on a phone",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "src": "./mockups/ojophilip-website-header.png",
+            "alt": "Design preview of the new website on a laptop",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "downloads": [
+          {
+            "label": "Save phone view",
+            "file": "./mockups/ojophilip-website-phone.png"
+          },
+          {
+            "label": "Save laptop view",
+            "file": "./mockups/ojophilip-website-header.png"
+          }
+        ]
+      }
+    ]
+  },
+  "flyers": {
+    "eyebrow": "Flyers",
+    "heading": "Your flyers",
+    "intro": "For WhatsApp status, Instagram and Facebook. Tap a picture to see it bigger.",
+    "questions": {
+      "heading": "Please answer these",
+      "items": [
+        {
+          "ask": "Do your prices include CAC fees?",
+          "about": "Business name and Price list"
+        },
+        {
+          "ask": "Is limited company ₦135,000 or ₦150,000?",
+          "about": "Price list"
+        },
+        {
+          "ask": "What is “big company registration”?",
+          "about": "Full services list"
+        }
+      ]
+    },
+    "items": [
+      {
+        "title": "Due dates",
+        "alt": "December 31, the last day for NGOs and churches to file annual returns with CAC",
+        "width": 1080,
+        "height": 1350,
+        "note": "Post before 31 December.",
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-1-due-dates.jpg",
+            "preview": "./flyers/ojophilip-1-due-dates-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-1-due-dates-cac.jpg",
+            "preview": "./flyers/ojophilip-1-due-dates-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Business name",
+        "alt": "Register your business name for 30,000 naira, tax ID included",
+        "width": 1080,
+        "height": 1350,
+        "waiting": true,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-2-business-name.jpg",
+            "preview": "./flyers/ojophilip-2-business-name-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-2-business-name-cac.jpg",
+            "preview": "./flyers/ojophilip-2-business-name-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Price list",
+        "alt": "Register with CAC, a board showing four prices",
+        "width": 1080,
+        "height": 1350,
+        "waiting": true,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-3-price-list.jpg",
+            "preview": "./flyers/ojophilip-3-price-list-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-3-price-list-cac.jpg",
+            "preview": "./flyers/ojophilip-3-price-list-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Lost documents",
+        "alt": "Lost or damaged CAC documents? We get them back",
+        "width": 1080,
+        "height": 1350,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-4-lost-documents.jpg",
+            "preview": "./flyers/ojophilip-4-lost-documents-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-4-lost-documents-cac.jpg",
+            "preview": "./flyers/ojophilip-4-lost-documents-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "All services",
+        "alt": "One office for all of it: register, file, tax and comply",
+        "width": 1080,
+        "height": 1350,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-5-all-services.jpg",
+            "preview": "./flyers/ojophilip-5-all-services-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-5-all-services-cac.jpg",
+            "preview": "./flyers/ojophilip-5-all-services-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Trusted partner",
+        "alt": "Your trusted partner for business registration, tax and corporate compliance services",
+        "width": 1080,
+        "height": 1350,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-6-trusted-partner.jpg",
+            "preview": "./flyers/ojophilip-6-trusted-partner-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-6-trusted-partner-cac.jpg",
+            "preview": "./flyers/ojophilip-6-trusted-partner-cac-preview.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Full services list",
+        "alt": "Let us handle it, with the full list of services",
+        "width": 1080,
+        "height": 1350,
+        "waiting": true,
+        "versions": [
+          {
+            "label": "No CAC logo",
+            "file": "./flyers/ojophilip-7-full-services-list.jpg",
+            "preview": "./flyers/ojophilip-7-full-services-list-preview.jpg"
+          },
+          {
+            "label": "With CAC logo",
+            "file": "./flyers/ojophilip-7-full-services-list-cac.jpg",
+            "preview": "./flyers/ojophilip-7-full-services-list-cac-preview.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "website": {
+    "previewUrl": null,
+    "liveUrl": null,
+    "note": "Coming soon."
+  }
+}

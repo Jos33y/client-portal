@@ -171,6 +171,8 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
 .asks li strong { display: block; font-weight: 600; }
 .asks li span { color: var(--muted); }
 .flyers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--s7) var(--s6); }
+.flyers--single { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.flyers--single .flyer__versions .btn { font-size: inherit; }
 .flyer p { margin-top: var(--s1); }
 .flyer__versions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s3); }
 .flyer__versions img { width: 100%; height: auto; }
@@ -202,3 +204,14 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
   .mocks { grid-template-columns: 1fr; }
   .logos { grid-template-columns: 1fr; }
 }
+
+.logo-card__foot .btn { white-space: nowrap; flex-shrink: 0; }
+.logo-card__foot .btn svg { flex-shrink: 0; }
+/* Phones: picture, name, then the button under it. Every save button is the same width. */
+@media (max-width: 640px) {
+  .logo-card__foot:has(.btn) { flex-direction: column; align-items: stretch; }
+  .logo-card__foot .btn, .mock__dl .btn { width: 100%; justify-content: center; }
+}
+/* Ready-made pictures: the frame fits the picture, with no empty space around or under it. */
+.mocks:has(.pics) { align-items: start; }
+.mock__stage:has(.pics) { min-height: 0; }

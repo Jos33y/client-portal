@@ -7,7 +7,7 @@ function Frame({ title, caption, children, wide, downloads }) {
       <div className="mock__stage">{children}</div>
       <figcaption>
         <strong>{title}</strong>
-        <span className="muted small">{caption}</span>
+        {caption && <span className="muted small">{caption}</span>}
         {downloads?.length > 0 && (
           <div className="mock__dl">
             {downloads.map((d) => <Download key={d.file} href={d.file}>{d.label}</Download>)}
@@ -167,7 +167,7 @@ export default function Mockups({ client }) {
     <section id="mockups" className="section">
       <div className="wrap">
         <div className="section__head">
-          <p className="eyebrow">{mockups.eyebrow}</p>
+          {mockups.eyebrow && <p className="eyebrow">{mockups.eyebrow}</p>}
           <h2>{mockups.heading}</h2>
           <p className="muted">{mockups.intro}</p>
         </div>

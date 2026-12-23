@@ -9,9 +9,9 @@ export default function Flyers({ client }) {
     <section id="flyers" className="section section--tinted">
       <div className="wrap">
         <div className="section__head">
-          <p className="eyebrow">{flyers.eyebrow}</p>
+          {flyers.eyebrow && <p className="eyebrow">{flyers.eyebrow}</p>}
           <h2>{flyers.heading}</h2>
-          <p className="muted">{flyers.intro}</p>
+          {flyers.intro && <p className="muted">{flyers.intro}</p>}
         </div>
 
         {questions?.items?.length > 0 && (
@@ -29,19 +29,19 @@ export default function Flyers({ client }) {
           </div>
         )}
 
-        <div className="flyers">
+        <div className={flyers.items.every((f) => f.versions.length === 1) ? 'flyers flyers--single' : 'flyers'}>
           {flyers.items.map((f) => (
             <article key={f.title} className="flyer">
               <div className="flyer__top">
                 <h3>{f.title}</h3>
-                <span className={f.waiting ? 'flyer__tag flyer__tag--wait' : 'flyer__tag'}>{f.waiting ? 'Waiting for your answer' : 'Ready to post'}</span>
+                {f.waiting && <span className="flyer__tag flyer__tag--wait">Waiting for your answer</span>}
               </div>
               {f.note && <p>{f.note}</p>}
               <div className="flyer__versions">
                 {f.versions.map((v) => (
                   <div key={v.file}>
                     <a href={v.file} target="_blank" rel="noreferrer">
-                      <img src={v.preview} alt={`${f.alt}. ${v.label}`} width={f.width} height={f.height} loading="lazy" />
+                      <img src={v.preview} alt={f.versions.length > 1 ? `${f.alt}. ${v.label}` : f.alt} width={f.width} height={f.height} loading="lazy" />
                     </a>
                     <Download href={v.file}>{v.label}</Download>
                   </div>

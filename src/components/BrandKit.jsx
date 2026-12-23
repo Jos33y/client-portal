@@ -35,9 +35,9 @@ export default function BrandKit({ client }) {
       <div className="wrap">
         <div className="section__head section__head--row">
           <div>
-            <p className="eyebrow">{brand.eyebrow}</p>
+            {brand.eyebrow && <p className="eyebrow">{brand.eyebrow}</p>}
             <h2>{brand.heading}</h2>
-            <p className="muted">{brand.intro}</p>
+            {brand.intro && <p className="muted">{brand.intro}</p>}
           </div>
           {brand.pack && (
             <Download href={brand.pack.file} primary>
@@ -55,52 +55,68 @@ export default function BrandKit({ client }) {
               <div className="logo-card__foot">
                 <div>
                   <h3>{l.name}</h3>
-                  <p className="muted small">{l.use}</p>
+                  {l.use && <p className="muted small">{l.use}</p>}
                 </div>
-                <div className="logo-card__dl">
-                  <a href={l.png} download>PNG</a>
-                  <a href={l.svg} download>SVG</a>
-                </div>
+                {l.save ? (
+                  <Download href={l.save.file}>{l.save.label}</Download>
+                ) : (
+                  <div className="logo-card__dl">
+                    <a href={l.png} download>PNG</a>
+                    <a href={l.svg} download>SVG</a>
+                  </div>
+                )}
               </div>
             </article>
           ))}
         </div>
 
-        <h3 className="subhead">Colours</h3>
-        <div className="swatches">
-          {brand.colours.map((c) => (
-            <Swatch key={c.hex} c={c} />
-          ))}
-        </div>
+        {brand.colours && (
+          <>
+            <h3 className="subhead">Colours</h3>
+            <div className="swatches">
+              {brand.colours.map((c) => (
+                <Swatch key={c.hex} c={c} />
+              ))}
+            </div>
+          </>
+        )}
 
-        <h3 className="subhead">Fonts</h3>
-        <div className="fonts">
-          {brand.fonts.map((f) => (
-            <article key={f.name} className="font-card">
-              <p className="font-card__sample" style={{ fontFamily: f.family, fontWeight: f.weight }}>
-                Aa Bb 123
-              </p>
-              <div className="font-card__meta">
-                <div>
-                  <h4>{f.name}</h4>
-                  <p className="muted small">{f.role} · {f.weights}</p>
-                </div>
-                <a className="link" href={f.href} target="_blank" rel="noreferrer">Get font</a>
-              </div>
-            </article>
-          ))}
-        </div>
+        {brand.fonts && (
+          <>
+            <h3 className="subhead">Fonts</h3>
+            <div className="fonts">
+              {brand.fonts.map((f) => (
+                <article key={f.name} className="font-card">
+                  <p className="font-card__sample" style={{ fontFamily: f.family, fontWeight: f.weight }}>
+                    Aa Bb 123
+                  </p>
+                  <div className="font-card__meta">
+                    <div>
+                      <h4>{f.name}</h4>
+                      <p className="muted small">{f.role} · {f.weights}</p>
+                    </div>
+                    <a className="link" href={f.href} target="_blank" rel="noreferrer">Get font</a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
 
-        <h3 className="subhead">Profile pictures</h3>
-        <p className="muted">For Instagram, WhatsApp Business, Facebook and TikTok.</p>
-        <div className="profiles">
-          {brand.profile.map((p) => (
-            <a key={p.name} className="profile" href={p.file} download>
-              <img src={p.file} alt={`${p.name} profile picture`} />
-              <span>{p.name}</span>
-            </a>
-          ))}
-        </div>
+        {brand.profile && (
+          <>
+            <h3 className="subhead">Profile pictures</h3>
+            <p className="muted">For Instagram, WhatsApp Business, Facebook and TikTok.</p>
+            <div className="profiles">
+              {brand.profile.map((p) => (
+                <a key={p.name} className="profile" href={p.file} download>
+                  <img src={p.file} alt={`${p.name} profile picture`} />
+                  <span>{p.name}</span>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

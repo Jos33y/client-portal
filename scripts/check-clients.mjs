@@ -9,9 +9,8 @@ const REQUIRED = [
   'slug', 'name', 'legalName', 'project', 'favicon',
   'theme.primary', 'theme.accent', 'theme.accentText', 'theme.tint', 'theme.paper', 'theme.ink',
   'theme.headingFont', 'theme.bodyFont', 'status.started', 'status.stages',
-  'brand.eyebrow', 'brand.heading', 'brand.intro', 'brand.logos', 'brand.colours',
-  'brand.fonts', 'brand.profile', 'brand.marks.horizontal',
-  'mockups.eyebrow', 'mockups.heading', 'mockups.intro', 'mockups.items', 'website',
+  'brand.heading', 'brand.logos', 'brand.marks.horizontal',
+  'mockups.heading', 'mockups.intro', 'mockups.items',
 ];
 // What each drawn mockup reads from the rest of the file.
 const NEEDS = {

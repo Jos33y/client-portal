@@ -48,7 +48,7 @@ const NAV = [
   { id: 'brand', label: 'Brand kit' },
   { id: 'mockups', label: 'Mockups' },
   { id: 'flyers', label: 'Flyers', optional: true },
-  { id: 'website', label: 'Website' },
+  { id: 'website', label: 'Website', optional: true },
 ];
 
 export default function App() {
@@ -92,7 +92,7 @@ export default function App() {
           <img className="topbar__logo" src={client.brand.marks.horizontal} alt={client.name} />
           <nav className="topbar__nav" aria-label="Sections">
             {NAV.filter((n) => !n.optional || client[n.id]).map((n) => (
-              <a key={n.id} href={`#${n.id}`}>{n.label}</a>
+              <a key={n.id} href={`#${n.id}`}>{client[n.id]?.nav ?? n.label}</a>
             ))}
           </nav>
         </div>
@@ -110,7 +110,7 @@ export default function App() {
         <BrandKit client={client} />
         <Mockups client={client} />
         <Flyers client={client} />
-        <Website client={client} />
+        {client.website && <Website client={client} />}
       </main>
 
       <footer className="footer">
